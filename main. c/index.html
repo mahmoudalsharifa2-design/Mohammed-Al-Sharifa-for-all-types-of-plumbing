@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتب الهاجر للخدمات المنزلية الشاملة</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --whatsapp-color: #25D366;
+            --dark-blue: #2c3e50;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9ecef;
+            margin: 0;
+            padding: 15px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f1f1f1;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: var(--dark-blue);
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* شبكة الخدمات الشاملة */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .service-card {
+            background: var(--bg-light);
+            padding: 20px 10px;
+            border-radius: 15px;
+            border: 1px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .service-card:hover {
+            background: #fff;
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,123,255,0.1);
+        }
+
+        .service-card .icon {
+            font-size: 35px;
+        }
+
+        .service-card .title {
+            font-weight: bold;
+            font-size: 15px;
+            color: var(--dark-blue);
+        }
+
+        /* أزرار الاتصال الثابتة */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding-top: 15px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 12px;
+            color: white;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-call { background-color: var(--primary-color); }
+        .btn-whatsapp { background-color: var(--whatsapp-color); }
+
+        .btn:hover { opacity: 0.9; transform: scale(1.02); }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>مكتب الهاجر</h1>
+        <p>الرائد في الخدمات المنزلية والرعاية</p>
+    </div>
+
+    <div class="services-grid">
+        <div class="service-card" onclick="sendWhatsApp('رعاية مسنين بالمنزل')">
+            <span class="icon">👵</span>
+            <span class="title">رعاية مسنين</span>
+        </div>
+        <div class="service-card" onclick="sendWhatsApp('جليسات أطفال - بيبي سيتر')">
+            <span class="icon">👶</span>
+            <span class="title">جليسات أطفال</span>
+        </div>
+        <div class="service-card" onclick="sendWhatsApp('نظافة منزلية يومية/شهرية')">
+            <span class="icon">🧹</span>
+            <span class="title">نظافة منزلية</span>
+        </div>
+        <div class="service-card" onclick="sendWhatsApp('طباخات وشيفات منازل')">
+            <span class="icon">👩‍🍳</span>
+            <span class="title">طباخات</span>
+        </div>
+        <div class="service-card" onclick="sendWhatsApp('شغالات وعاملات مقيمات')">
+            <span class="icon">🏠</span>
+            <span class="title">عاملات مقيمات</span>
+        </div>
+        <div class="service-card" onclick="sendWhatsApp('خدمات التعقيم والتطهير')">
+            <span class="icon">🧼</span>
+            <span class="title">تعقيم وتطهير</span>
+        </div>
+        <div class="service-card" onclick="sendWhatsApp('كي وغسيل الملابس')">
+            <span class="icon">🧺</span>
+            <span class="title">كي وغسيل</span>
+        </div>
+        <div class="service-card" onclick="sendWhatsApp('تنسيق حدائق منزلية')">
+            <span class="icon">🌳</span>
+            <span class="title">تنسيق حدائق</span>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <a href="tel:01273273974" class="btn btn-call">
+            📞 اتصل بنا
+        </a>
+        
+        <button class="btn btn-whatsapp" onclick="sendWhatsApp('استفسار عام')">
+            💬 واتساب
+        </button>
+    </div>
+
+    <div class="footer">
+        <p>جميع الحقوق محفوظة لمكتب الهاجر © 2026</p>
+        <p>ثقة - أمان - جودة</p>
+    </div>
+</div>
+
+<script>
+    // رقم الهاتف الخاص بك
+    const myPhone = "201273273974"; 
+
+    function sendWhatsApp(service) {
+        let text = `مرحباً مكتب الهاجر، استفسار بخصوص خدمة: ${service}`;
+        let url = `https://wa.me/${myPhone}?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
